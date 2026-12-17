@@ -10,6 +10,7 @@
     a.href = 'mailto:' + address + (subject ? '?subject=' + encodeURIComponent(subject) : '');
     a.textContent = el.getAttribute('data-label') || address;
     if (el.className) a.className = el.className;
+    if (el.getAttribute('style')) a.setAttribute('style', el.getAttribute('style'));
     el.replaceWith(a);
   });
 })();

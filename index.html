@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CourseGrab – Whop Video &amp; Course Downloader</title>
+    <meta name="description" content="CourseGrab is a browser extension that saves Whop course videos you have access to as MP4 files with sound. Download single lessons or an entire course in one click." />
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <style>
+      :root { --bg: #0b0d12; --panel: #13161d; --panel2: #191d26; --line: #252a35; --text: #e8eaee; --muted: #9aa1ae; --accent: #10b981; --accent-hi: #34d399; }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+      a { color: var(--accent-hi); }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+      nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; }
+      .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; color: var(--text); text-decoration: none; }
+      .brand img { width: 34px; height: 34px; border-radius: 9px; }
+      nav .links a { color: var(--muted); text-decoration: none; margin-left: 22px; font-size: 15px; }
+      nav .links a:hover { color: var(--text); }
+      .hero { display: grid; grid-template-columns: 1fr 1.15fr; gap: 44px; align-items: center; padding: 44px 0 64px; }
+      .hero h1 { font-size: 46px; line-height: 1.1; margin: 0 0 16px; letter-spacing: -0.02em; }
+      .hero h1 span { color: var(--accent); }
+      .hero p.lead { color: var(--muted); font-size: 18.5px; margin: 0 0 26px; }
+      .btn { display: inline-block; background: var(--accent); color: #04130d; font-weight: 700; padding: 13px 22px; border-radius: 10px; text-decoration: none; }
+      .btn:hover { background: var(--accent-hi); }
+      .btn.ghost { background: transparent; color: var(--text); border: 1px solid var(--line); margin-left: 10px; }
+      .note { color: var(--muted); font-size: 13.5px; margin-top: 14px; }
+      .shot { width: 100%; border-radius: 14px; border: 1px solid var(--line); box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45); display: block; }
+      section { padding: 56px 0; border-top: 1px solid var(--line); }
+      h2 { font-size: 30px; margin: 0 0 8px; letter-spacing: -0.01em; }
+      .sub { color: var(--muted); margin: 0 0 30px; }
+      .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+      .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+      .card h3 { margin: 0 0 6px; font-size: 17px; }
+      .card p { margin: 0; color: var(--muted); font-size: 15px; }
+      .steps { counter-reset: s; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+      .steps .card::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: rgba(16, 185, 129, 0.15); color: var(--accent-hi); font-weight: 700; margin-bottom: 10px; }
+      .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 8px; }
+      .plans { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+      .plan { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px; position: relative; }
+      .plan.best { border-color: var(--accent); }
+      .plan .tag { position: absolute; top: -11px; left: 18px; background: var(--accent); color: #04130d; font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 20px; }
+      .plan h3 { margin: 0 0 8px; font-size: 16px; color: var(--muted); font-weight: 600; }
+      .price { font-size: 32px; font-weight: 800; }
+      .per { color: var(--muted); font-size: 14px; }
+      .plan ul { padding-left: 18px; margin: 14px 0 0; color: var(--muted); font-size: 14.5px; }
+      .howbuy { color: var(--muted); font-size: 14.5px; margin-top: 18px; }
+      .faq details { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; margin-bottom: 10px; }
+      .faq summary { cursor: pointer; font-weight: 600; }
+      .faq details p { color: var(--muted); margin: 10px 0 0; }
+      .legal h3 { font-size: 18px; margin: 26px 0 6px; }
+      .legal p, .legal li { color: var(--muted); font-size: 15px; }
+      .legal ul { padding-left: 20px; }
+      footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--muted); font-size: 14px; }
+      footer a { color: var(--muted); margin-right: 16px; }
+      @media (max-width: 860px) {
+        .hero { grid-template-columns: 1fr; padding-top: 20px; }
+        .hero h1 { font-size: 36px; }
+        .features, .gallery { grid-template-columns: 1fr; }
+        .steps, .plans { grid-template-columns: 1fr 1fr; }
+        nav .links { display: none; }
+      }
+      @media (max-width: 520px) { .steps, .plans { grid-template-columns: 1fr; } .btn.ghost { margin: 10px 0 0; } }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <nav>
+        <a class="brand" href="#"><img src="images/icon-128.png" alt="" />CourseGrab</a>
+        <div class="links">
+          <a href="#features">Features</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+
+      <div class="hero">
+        <div>
+          <h1>Save Whop course videos <span>as MP4 with sound</span></h1>
+          <p class="lead">CourseGrab is a browser extension that saves the lessons of Whop courses you have access to, so you can watch them offline in any video player. One lesson, or the entire course in one click.</p>
+          <a class="btn" href="#pricing">See pricing</a><a class="btn ghost" href="#how">How it works</a>
+          <p class="note">For Chrome, Edge, Brave and Firefox. Free plan: 3 videos every week.</p>
+        </div>
+        <img class="shot" src="images/screenshot-1.png" alt="CourseGrab side panel listing every lesson of a course with a Download entire course button" />
+      </div>
+    </div>
+
+    <section id="features">
+      <div class="wrap">
+        <h2>Everything you need to keep your lessons</h2>
+        <p class="sub">Built for people who bought courses on Whop and want them available offline.</p>
+        <div class="features">
+          <div class="card"><h3>Whole course in one click</h3><p>Every lesson is listed right away. No need to play each video first.</p></div>
+          <div class="card"><h3>Pick the lessons you want</h3><p>Tick single lessons, whole modules, or select everything.</p></div>
+          <div class="card"><h3>1080p MP4 with sound</h3><p>Picture and sound in one file that plays in any video player.</p></div>
+          <div class="card"><h3>Organized automatically</h3><p>One folder per course, lessons numbered in course order.</p></div>
+          <div class="card"><h3>Skips what you already have</h3><p>Lessons you saved before are skipped, so nothing is downloaded twice.</p></div>
+          <div class="card"><h3>Private by design</h3><p>No tracking, no ads, no CourseGrab servers. Videos go straight to your computer.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="wrap">
+        <h2>How it works</h2>
+        <p class="sub">Four steps, all inside your browser.</p>
+        <div class="steps">
+          <div class="card"><p>Install CourseGrab and sign in to Whop as usual.</p></div>
+          <div class="card"><p>Open a course you have access to and click the CourseGrab icon.</p></div>
+          <div class="card"><p>Press "Download entire course", or tick the lessons you want.</p></div>
+          <div class="card"><p>Your lessons are saved as MP4 files, ready to watch anywhere.</p></div>
+        </div>
+        <div class="gallery" style="margin-top: 28px">
+          <img class="shot" src="images/screenshot-2.png" alt="Choosing individual lessons to download" />
+          <img class="shot" src="images/screenshot-4.png" alt="CourseGrab Pro plans" />
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="wrap">
+        <h2>Pricing</h2>
+        <p class="sub">Start free. Upgrade when you need more. Prices in US dollars.</p>
+        <div class="plans">
+          <div class="plan">
+            <h3>Free</h3>
+            <div class="price">$0</div>
+            <div class="per">forever</div>
+            <ul><li>3 videos every week</li><li>2 lessons at the same time</li><li>All features</li></ul>
+          </div>
+          <div class="plan">
+            <h3>Unlimited Monthly</h3>
+            <div class="price">$2.99</div>
+            <div class="per">per month, cancel anytime</div>
+            <ul><li>Unlimited downloads</li><li>3 lessons at the same time</li></ul>
+          </div>
+          <div class="plan">
+            <span class="tag">Save 16%</span>
+            <h3>Unlimited Yearly</h3>
+            <div class="price">$29.99</div>
+            <div class="per">per year, cancel anytime</div>
+            <ul><li>Unlimited downloads</li><li>3 lessons at the same time</li></ul>
+          </div>
+          <div class="plan best">
+            <span class="tag">Best value</span>
+            <h3>Unlimited Forever</h3>
+            <div class="price">$39.99</div>
+            <div class="per">one-time payment</div>
+            <ul><li>Unlimited downloads, for life</li><li>3 lessons at the same time</li><li>All future updates</li></ul>
+          </div>
+        </div>
+        <p class="howbuy">Pro is bought inside the extension: click <b>Upgrade to Unlimited</b> in the CourseGrab panel. Checkout is handled securely by ExtensionPay and Stripe; CourseGrab never sees your card details. You can restore Pro on another computer with the email you paid with. 7-day money-back guarantee, see the <a href="#refunds">refund policy</a>.</p>
+      </div>
+    </section>
+
+    <section id="faq" class="faq">
+      <div class="wrap">
+        <h2>Questions</h2>
+        <p class="sub">The things people ask most.</p>
+        <details><summary>Which courses can I download?</summary><p>Only Whop courses your own account has access to, such as courses you bought or free courses you joined. CourseGrab uses the Whop login already in your browser and can't open courses you don't have access to.</p></details>
+        <details><summary>Are there videos it can't save?</summary><p>Lessons that embed YouTube, Vimeo or Loom videos, and videos protected with DRM, can't be saved. They are marked in the lesson list.</p></details>
+        <details><summary>Which browsers are supported?</summary><p>Chrome, Microsoft Edge, Brave, and Firefox (version 140 or newer). It does not run on phones.</p></details>
+        <details><summary>Do I need an account?</summary><p>No. The free plan works without signing up. When you buy Pro you enter your email at checkout, which is also how you restore Pro on another computer.</p></details>
+        <details><summary>How do I cancel a subscription?</summary><p>Open the CourseGrab Pro page from the extension and manage your plan there, or email us. You keep Pro until the end of the period you already paid for.</p></details>
+        <details><summary>Is CourseGrab made by Whop?</summary><p>No. CourseGrab is an independent tool and is not affiliated with, endorsed by or sponsored by Whop.</p></details>
+      </div>
+    </section>
+
+    <section id="refunds" class="legal">
+      <div class="wrap">
+        <h2>Refund policy</h2>
+        <ul>
+          <li><b>7-day money-back guarantee.</b> If CourseGrab Pro doesn't work for you, email us within 7 days of your first payment for any plan and we'll refund it in full. Pro is switched off when the refund is made.</li>
+          <li><b>Subscriptions (monthly and yearly):</b> cancel anytime. You keep Pro until the end of the period you already paid for. Renewals are not refunded, except where the law requires it.</li>
+          <li><b>Unlimited Forever:</b> refundable within 7 days of purchase. After that it isn't refundable.</li>
+          <li>One refund per customer. To request one, email us with the email address you paid with.</li>
+          <li>If CourseGrab stops working because Whop changes its website, we'll work to fix it quickly. If we can't fix it within 30 days, Unlimited Forever customers who bought in the 90 days before can ask for a refund.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="terms" class="legal">
+      <div class="wrap">
+        <h2>Terms of use</h2>
+        <p>By installing or using CourseGrab you agree to these terms.</p>
+        <h3>Permitted use</h3>
+        <ul>
+          <li>Use CourseGrab only for courses your own account is allowed to access, and only for your personal offline viewing.</li>
+          <li>You are responsible for following the terms of Whop and of each course creator. Don't share, re-upload, sell or publicly show content you downloaded.</li>
+          <li>Don't use CourseGrab to get around payment, access controls or copy protection.</li>
+        </ul>
+        <h3>Pro plans</h3>
+        <ul>
+          <li>Prices are shown before you pay. Subscriptions renew automatically until you cancel.</li>
+          <li>Payments are processed by ExtensionPay and Stripe under their own terms.</li>
+          <li>We may change prices for new purchases. Existing subscriptions are told in advance, and Unlimited Forever purchases are never charged again.</li>
+        </ul>
+        <h3>No warranty</h3>
+        <p>CourseGrab is provided "as is". It depends on how Whop and its video host serve videos, which can change at any time, so we can't guarantee it will always work. To the extent the law allows, we aren't liable for indirect losses, and our total liability is limited to what you paid us in the last 12 months.</p>
+        <h3>Changes</h3>
+        <p>We may update these terms; the date below shows the latest version. Continuing to use CourseGrab after a change means you accept it.</p>
+        <p>Last updated: December 17, 2026</p>
+      </div>
+    </section>
+
+    <section id="contact" class="legal">
+      <div class="wrap">
+        <h2>Contact</h2>
+        <p>Questions, refunds or a problem with a download? Email <span data-contact="CourseGrab support">coursegrab.help [at] gmail [dot] com</span>. Please keep "CourseGrab" in the subject.</p>
+      </div>
+    </section>
+
+    <footer>
+      <div class="wrap">
+        <a href="privacy-policy.html">Privacy policy</a><a href="#terms">Terms</a><a href="#refunds">Refunds</a><a href="#contact">Contact</a>
+        <p>© 2026 CourseGrab. CourseGrab is an independent tool and is not affiliated with, endorsed by or sponsored by Whop.</p>
+      </div>
+    </footer>
+    <script src="contact.js"></script>
+  </body>
+</html>
